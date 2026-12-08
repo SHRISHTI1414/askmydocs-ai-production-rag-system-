@@ -140,7 +140,12 @@ if uploaded_file is not None and query:
 
         # ---------- GENERATE ANSWER ---------- #
 
-        answer = generate_answer(query, context)
+        try:
+            answer = generate_answer(query, context)
+        except Exception as e:
+            os.remove(pdf_path)
+            st.error(f"The LLM request failed: {e}")
+            st.stop()
 
     # ---------------- ANSWER UI ---------------- #
 

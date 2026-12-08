@@ -9,6 +9,10 @@ client = OpenAI(
     base_url="https://openrouter.ai/api/v1"
 )
 
+# Set OPENROUTER_MODEL in .env / Streamlit secrets to pick a specific model
+# (see https://openrouter.ai/models). "openrouter/auto" picks one automatically.
+MODEL = os.getenv("OPENROUTER_MODEL", "openrouter/auto")
+
 
 def generate_answer(query, context):
 
@@ -54,7 +58,7 @@ Question:
 """
 
     completion = client.chat.completions.create(
-        model="openai/gpt-3.5-turbo",
+        model=MODEL,
         messages=[
             {"role": "user", "content": prompt}
         ]
